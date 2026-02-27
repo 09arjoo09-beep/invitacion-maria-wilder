@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Revelación de Género - María & Wilder</title>
+
+<style>
+body{
+margin:0;
+font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
+text-align:center;
+background: linear-gradient(135deg,#fde2f3,#e0f7fa,#fff3cd);
+overflow-x:hidden;
+}
+
+.container{
+padding:30px 15px;
+max-width:700px;
+margin:auto;
+}
+
+h1{
+font-size:2.5em;
+color:#6a4c93;
+}
+
+.message{
+margin:20px auto;
+font-size:1.1em;
+color:#444;
+line-height:1.6;
+}
+
+.countdown{
+font-size:1.8em;
+margin:20px;
+font-weight:bold;
+color:#d6336c;
+}
+
+button{
+padding:14px 25px;
+margin:8px;
+font-size:1em;
+border:none;
+border-radius:40px;
+cursor:pointer;
+transition:0.3s;
+box-shadow:0 6px 15px rgba(0,0,0,0.2);
+}
+
+button:active{
+transform:scale(0.95);
+}
+
+.boy{background:#4dabf7;color:white;}
+.girl{background:#f783ac;color:white;}
+.map{background:#20c997;color:white;}
+.rsvp{background:#ffa94d;color:white;}
+.musicBtn{background:#6a4c93;color:white;}
+
+.balloon{
+position:fixed;
+bottom:-120px;
+width:40px;
+height:60px;
+border-radius:50%;
+animation: float 5s linear forwards;
+}
+
+@keyframes float{
+to{transform:translateY(-120vh);}
+}
+
+.gift-list{
+margin-top:20px;
+font-size:1em;
+}
+
+.confetti{
+position:fixed;
+top:0;
+width:8px;
+height:8px;
+animation:confettiFall 3s linear forwards;
+}
+
+@keyframes confettiFall{
+to{transform:translateY(100vh) rotate(720deg);}
+}
+</style>
+</head>
+
+<body>
+
+<audio id="bgMusic" loop>
+<source src="https://cdn.pixabay.com/download/audio/2022/03/15/audio_115b9b88d9.mp3?filename=lullaby-110624.mp3" type="audio/mpeg">
+</audio>
+
+<div class="container">
+<h1>¡Revelación de Género!</h1>
+<h2>María & Wilder</h2>
+
+<p class="message">
+Con el corazón lleno de amor queremos invitarte a compartir este momento tan especial 💕<br>
+Acompáñanos el <strong>7 de Marzo</strong> para descubrir si nuestro bebé será niño o niña 💙💖<br>
+Tu presencia hará este día aún más mágico.
+</p>
+
+<div id="countdown" class="countdown"></div>
+
+<button class="musicBtn" onclick="toggleMusic()">🎵 Activar / Pausar Música</button>
+<br><br>
+
+<button class="boy" onclick="teamBoy()">Team Boy 💙</button>
+<button class="girl" onclick="teamGirl()">Team Girl 💖</button>
+<br>
+<button class="map" onclick="openMap()">📍 Ver Dirección</button>
+<button class="rsvp" onclick="openWhatsApp()">💬 Confirmar Asistencia</button>
+
+<div class="gift-list" id="gifts"></div>
+
+</div>
+
+<script>
+// Ajusta el año si es necesario
+const eventDate = new Date("March 7, 2026 18:00:00").getTime();
+const countdown = document.getElementById("countdown");
+
+const timer = setInterval(function(){
+const now = new Date().getTime();
+const distance = eventDate - now;
+
+if(distance < 0){
+clearInterval(timer);
+countdown.innerHTML = "🎉 ¡Es el gran día! 🎉";
+launchConfetti();
+return;
+}
+
+const days = Math.floor(distance/(1000*60*60*24));
+const hours = Math.floor((distance%(1000*60*60*24))/(1000*60*60));
+const minutes = Math.floor((distance%(1000*60*60))/(1000*60));
+const seconds = Math.floor((distance%(1000*60))/1000);
+
+countdown.innerHTML = days+"d "+hours+"h "+minutes+"m "+seconds+"s";
+},1000);
+
+// Música segura para iPhone
+function toggleMusic(){
+const music=document.getElementById("bgMusic");
+if(music.paused){
+music.play();
+}else{
+music.pause();
+}
+}
+
+// Dirección optimizada móvil
+function openMap(){
+window.open("https://www.google.com/maps?q=1412+Chariot+Dr+Murfreesboro+37130","_blank");
+}
+
+// WhatsApp
+function openWhatsApp(){
+window.open("https://wa.me/16292670444?text=Confirmo%20mi%20asistencia%20a%20la%20revelación","_blank");
+}
+
+// Globos
+function createBalloons(color){
+for(let i=0;i<15;i++){
+let b=document.createElement("div");
+b.className="balloon";
+b.style.background=color;
+b.style.left=Math.random()*100+"vw";
+b.style.animationDuration=(3+Math.random()*2)+"s";
+document.body.appendChild(b);
+setTimeout(()=>b.remove(),5000);
+}
+}
+
+// Confetti
+function launchConfetti(){
+for(let i=0;i<120;i++){
+let c=document.createElement("div");
+c.className="confetti";
+c.style.left=Math.random()*100+"vw";
+c.style.background="hsl("+Math.random()*360+",100%,50%)";
+document.body.appendChild(c);
+setTimeout(()=>c.remove(),3000);
+}
+}
+
+// Team Boy
+function teamBoy(){
+createBalloons("#339af0");
+document.getElementById("gifts").innerHTML=
+"<h3>Lista de regalos (Niño)</h3>\
+<ul style='list-style:none;padding:0;'>\
+<li>🍼 Biberones anticólicos</li>\
+<li>👕 Conjuntos azul RN</li>\
+<li>🚼 Pañales RN</li>\
+<li>🛏️ Sábanas azul cuna</li>\
+<li>🧸 Peluche osito azul</li>\
+</ul>";
+}
+
+// Team Girl
+function teamGirl(){
+createBalloons("#f06595");
+document.getElementById("gifts").innerHTML=
+"<h3>Lista de regalos (Niña)</h3>\
+<ul style='list-style:none;padding:0;'>\
+<li>🎀 Vestidos rosados</li>\
+<li>🍼 Baberos decorados</li>\
+<li>🧷 Kit cuidado bebé</li>\
+<li>🛁 Toalla con capucha</li>\
+<li>🐻 Muñeca de apego</li>\
+</ul>";
+}
+</script>
+
+</body>
+</html>
